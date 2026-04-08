@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Projets de Junior Ngwej Mulap — Animation orbitale 3D. 8 projets full stack présentés en système planétaire interactif." />
+  <title>Projets — Junior Ngwej Mulap</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/orbital.css" />
+</head>
+<body>
+
+
+  <!-- DYNAMIC BG -->
+  <div class="page-bg-layer"></div>
+
+  <!-- LOADER -->
+  <div id="loader" style="position:fixed;inset:0;background:var(--bg-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10000;gap:1.5rem;transition:opacity 0.7s;">
+    <div class="loader-logo">JNM.</div>
+    <div class="loader-bar"></div>
+    <div class="loader-text">Chargement de l'orbite...</div>
+  </div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress-bar"><div class="scroll-progress-fill"></div></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" style="position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:all 0.3s;">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;">JNM<span style="color:var(--cyan)">.</span></a>
+    <div style="display:flex;align-items:center;gap:1.5rem;">
+      <a href="index.html" style="color:var(--text-secondary);font-size:0.85rem;text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.3s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-secondary)'">
+        ← Accueil
+      </a>
+      <a href="index.html#contact" class="btn-primary" style="padding:0.55rem 1.25rem;font-size:0.82rem;text-decoration:none;">
+        <span>Contact</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ORBIT SIDEBAR DOTS -->
+  <div class="orbit-sidebar" id="orbit-sidebar"></div>
+
+  <!-- ============================================
+       ORBITAL SECTION — sticky scroll
+  ============================================= -->
+  <div id="orbital-section">
+
+    <!-- Page title (scrolls away) -->
+    <div style="position:relative;z-index:10;text-align:center;padding:7rem 1rem 0;pointer-events:none;">
+      <div class="section-badge" style="justify-content:center;display:inline-flex;">
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        Système Orbital
+      </div>
+      <h1 class="section-title" style="margin-top:0.75rem;">
+        Mes <span class="gradient">Projets</span>
+      </h1>
+      <p class="section-desc" style="margin:0.75rem auto 0;">
+        Faites défiler pour explorer mon écosystème de développeur en 3D.
+        <br/>Cliquez sur une carte pour découvrir les détails.
+      </p>
+    </div>
+
+    <!-- STICKY ORBITAL VIEWPORT -->
+    <div class="orbital-sticky">
+
+      <!-- 3D PERSPECTIVE WRAPPER -->
+      <div class="orbital-perspective">
+        <div class="orbital-world" id="orbital-world">
+
+          <!-- ★ CENTER — DevSkill Future (STAR PROJECT) -->
+          <div class="orbit-center">
+            <div class="center-card" id="center-card-click">
+              <div class="center-img-box">
+                <img src="assets/images/devskill.jpg.jpeg" alt="DevSkill Future">
+              </div>
+              <div class="center-star-badge">⭐ Projet Star</div>
+              <div class="center-info">
+                <span class="center-emoji">🧠</span>
+                <div class="center-name">DevSkill Future</div>
+                <div class="center-sub">Recrutement Intelligent · Python · Django · Docker</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RING 1: MoneBank + UniVote -->
+          <div class="orbit-ring" id="ring-1"></div>
+
+          <!-- RING 2: Stock + Cours -->
+          <div class="orbit-ring" id="ring-2"></div>
+
+          <!-- RING 3: Arduino + Fraude + Ribambelle -->
+          <div class="orbit-ring" id="ring-3"></div>
+
+        </div><!-- /orbital-world -->
+      </div><!-- /orbital-perspective -->
+
+      <!-- SCROLL HINT -->
+      <div class="scroll-hint">
+        <div class="scroll-hint-line"></div>
+        <span>Scrollez pour orbiter</span>
+      </div>
+
+    </div><!-- /orbital-sticky -->
+
+    <!-- MOBILE FALLBACK: simple card list -->
+    <div class="mobile-cards-grid">
+      <!-- DevSkill -->
+      <div class="project-card" style="--card-color:#7C3AED;--card-glow:rgba(124,58,237,0.2);">
+        <div class="card-header">
+          <div class="card-star-badge">⭐ Projet Star</div>
+          <div class="card-icon-wrap" style="background:rgba(124,58,237,0.15)">🧠</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">DevSkill Future</div>
+          <p class="card-problem">Plateforme de recrutement intelligent basée sur des tests techniques réels.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Docker</span></div>
+        </div>
+      </div>
+      <!-- MoneBank -->
+      <div class="project-card" style="--card-color:#3B82F6;--card-glow:rgba(59,130,246,0.2);">
+        <div class="card-header">
+          <div class="card-icon-wrap" style="background:rgba(59,130,246,0.15)">💰</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">MoneBank</div>
+          <p class="card-problem">Plateforme éducative sur l'économie bancaire.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body"><div class="card-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div>
+      </div>
+      <!-- UniVote -->
+      <div class="project-card" style="--card-color:#8B5CF6;--card-glow:rgba(139,92,246,0.2);">
+        <div class="card-header">
+          <div class="card-icon-wrap" style="background:rgba(139,92,246,0.15)">🗳️</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">UniVote</div>
+          <p class="card-problem">Système d'élection universitaire sécurisé.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body"><div class="card-tags"><span class="tag">Flask</span><span class="tag">JavaScript</span></div></div>
+      </div>
+      <!-- Stock -->
+      <div class="project-card" style="--card-color:#F97316;--card-glow:rgba(249,115,22,0.2);">
+        <div class="card-header">
+          <div class="card-icon-wrap" style="background:rgba(249,115,22,0.15)">📦</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">Gestion de Stock</div>
+          <p class="card-problem">Application de gestion des stocks pour PME.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body"><div class="card-tags"><span class="tag">PHP</span><span class="tag">Laravel</span></div></div>
+      </div>
+      <!-- Cours -->
+      <div class="project-card" style="--card-color:#10B981;--card-glow:rgba(16,185,129,0.2);">
+        <div class="card-header">
+          <div class="card-icon-wrap" style="background:rgba(16,185,129,0.15)">🎓</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">Gestion des Cours</div>
+          <p class="card-problem">Plateforme scolaire de gestion académique.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body"><div class="card-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div></div>
+      </div>
+      <!-- Arduino -->
+      <div class="project-card" style="--card-color:#06B6D4;--card-glow:rgba(6,182,212,0.2);">
+        <div class="card-header">
+          <div class="card-icon-wrap" style="background:rgba(6,182,212,0.15)">⚡</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">Projet Arduino</div>
+          <p class="card-problem">Systèmes électroniques et automatisation IoT.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body"><div class="card-tags"><span class="tag">Arduino</span><span class="tag">C/C++</span></div></div>
+      </div>
+      <!-- Fraude -->
+      <div class="project-card" style="--card-color:#EF4444;--card-glow:rgba(239,68,68,0.2);">
+        <div class="card-header">
+          <div class="card-icon-wrap" style="background:rgba(239,68,68,0.15)">🛡️</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">Détection Fraude</div>
+          <p class="card-problem">Détection intelligente de fraude académique.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body"><div class="card-tags"><span class="tag">Python</span><span class="tag">IA</span></div></div>
+      </div>
+      <!-- Ribambelle -->
+      <div class="project-card" style="--card-color:#EC4899;--card-glow:rgba(236,72,153,0.2);">
+        <div class="card-header">
+          <div class="card-icon-wrap" style="background:rgba(236,72,153,0.15)">🏫</div><div class="mobile-card-img" style="margin:1rem 0;height:120px;border-radius:12px;overflow:hidden;background:#0d1117;"><img src="" class="m-p-img" style="width:100%;height:100%;object-fit:cover;opacity:0.8;"></div>
+          <div class="card-title">Ribambelle</div>
+          <p class="card-problem">Plateforme digitale pour école numérique.</p>
+        </div>
+        <div class="card-divider"></div>
+        <div class="card-body"><div class="card-tags"><span class="tag">HTML</span><span class="tag">JavaScript</span></div></div>
+      </div>
+    </div><!-- /mobile-cards-grid -->
+
+  </div><!-- /orbital-section -->
+
+  <!-- ============================================
+       DETAIL PANEL (slides in from right)
+  ============================================= -->
+  <div id="detail-panel">
+    <button class="detail-close" id="detail-close-btn" aria-label="Fermer">✕</button>
+    <span class="detail-emoji">🧠</span>
+    <div class="detail-image-box">
+      <img src="" alt="Aperçu du projet" class="detail-image">
+    </div>
+    <div class="detail-accent"></div>
+    <div class="detail-title">DevSkill Future</div>
+    <div class="detail-subtitle">Projet Star · Recrutement Intelligent</div>
+
+    <div class="detail-section">
+      <div class="detail-label">🎯 Problématique</div>
+      <div class="detail-text detail-problem-text"></div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">💡 Solution</div>
+      <div class="detail-text detail-solution-text"></div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">⚙️ Technologies</div>
+      <div class="detail-tags"></div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">🚀 Fonctionnalités</div>
+      <div class="detail-features"></div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-label">🌍 Impact</div>
+      <div class="detail-text detail-impact-text"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="text-align:center;padding:1.5rem 1rem;border-top:1px solid rgba(255,255,255,0.05);color:var(--text-secondary);font-size:0.8rem;">
+    Conçu &amp; développé par <strong style="color:var(--text-primary)">Junior Ngwej Mulap</strong>
+    <span style="color:var(--primary)"> · </span> Full Stack Developer © 2026
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/orbital.js"></script>
+  <script>
+    /* Fill mobile images from PROJECTS data */
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.mobile-cards-grid .project-card').forEach(card => {
+        const title = card.querySelector('.card-title')?.textContent;
+        const projectId = Object.keys(PROJECTS).find(k => PROJECTS[k].name === title);
+        if (projectId) {
+          const img = card.querySelector('.m-p-img');
+          if (img) {
+            img.src = PROJECTS[projectId].image;
+            img.onerror = () => img.src = `https://via.placeholder.com/400x200/0d1117/ffffff/?text=${PROJECTS[projectId].name}`;
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

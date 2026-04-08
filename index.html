@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de Junior Ngwej Mulap — Développeur Full Stack spécialisé en Python, Django, Flask, JavaScript et PHP. Découvrez mes projets innovants." />
+  <meta name="keywords" content="Junior Ngwej, Full Stack Developer, Python, Django, Flask, JavaScript, Portfolio, DRC" />
+  <meta name="author" content="Junior Ngwej Mulap" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Junior Ngwej Mulap — Full Stack Developer" />
+  <meta property="og:description" content="Portfolio immersif d'un développeur Full Stack passionné par l'innovation numérique." />
+  <meta property="og:type" content="website" />
+  <title>Junior Ngwej Mulap — Full Stack Developer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            space: ['Space Grotesk', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger + ScrollTo -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="antialiased">
+
+
+
+  <!-- ====== LOADER ====== -->
+  <div id="loader">
+    <div class="loader-logo">JNM</div>
+    <div class="loader-bar"></div>
+    <div class="loader-text">Chargement de l'expérience...</div>
+  </div>
+
+  <!-- ====== DYNAMIC BG OVERLAY ====== -->
+  <div id="project-bg-overlay" class="project-bg-overlay"></div>
+
+  <!-- ====================================================
+       NAVBAR
+  ===================================================== -->
+  <nav id="navbar">
+    <div class="nav-logo">JNM<span style="color:var(--cyan)">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Accueil</a></li>
+      <li><a href="projects.html">Projets</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="avis.html" style="color:var(--cyan)">⭐ Avis</a></li>
+    </ul>
+    <a href="#contact" class="btn-primary" style="padding:0.6rem 1.4rem;font-size:0.85rem">
+      <span>Me contacter</span>
+    </a>
+  </nav>
+
+  <!-- ====================================================
+       HERO SECTION
+  ===================================================== -->
+  <section id="hero">
+    <!-- 3D Cubes Background -->
+    <div class="cubes-bg"></div>
+    <!-- Grid overlay -->
+    <div class="grid-overlay"></div>
+    <!-- Gradient Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="hero-content">
+      <!-- Left: Text -->
+      <div class="hero-left">
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Disponible pour des projets
+        </div>
+
+        <h1 class="hero-name">
+          Bonjour, je suis
+          <span class="highlight">Junior Ngwej<br/>Mulap</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          <strong id="typed-role">Développeur Full Stack</strong><span style="color:var(--cyan)">|</span><br/>
+          Je conçois des expériences numériques <strong>innovantes</strong> et des solutions web <strong>performantes</strong> qui font la différence.
+        </p>
+
+        <div class="hero-cta">
+          <a href="projects.html" class="btn-primary" id="cta-projects">
+            <span>Voir mes projets</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#contact" class="btn-outline" id="cta-contact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/>
+            </svg>
+            <span>Contactez-moi</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Photo + Skills -->
+      <div class="hero-right">
+
+        <!-- PROFILE PHOTO -->
+        <div class="profile-photo-wrapper">
+          <div class="profile-photo-ring ring-outer"></div>
+          <div class="profile-photo-ring ring-inner"></div>
+          <div class="profile-photo-frame">
+            <img
+              src="assets/images/IMG.jpeg"
+              alt="Junior Ngwej Mulap — Full Stack Developer"
+              class="profile-photo-img"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+            />
+            <!-- Fallback avatar si pas de photo -->
+            <div class="profile-photo-fallback" style="display:none">
+              <span>JNM</span>
+            </div>
+          </div>
+          <!-- Badge flottant -->
+          <div class="profile-badge">
+            <span>👨‍💻</span> Full Stack Dev
+          </div>
+        </div>
+
+        <!-- SKILLS GRID -->
+        <div class="skills-grid">
+          <div class="skill-chip">
+            <span class="icon">🌐</span>
+            <span class="label">HTML / CSS</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">⚡</span>
+            <span class="label">JavaScript</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">🐍</span>
+            <span class="label">Python</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">🔥</span>
+            <span class="label">Flask</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">🎸</span>
+            <span class="label">Django</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">🐘</span>
+            <span class="label">PHP</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">🚀</span>
+            <span class="label">Laravel</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">🗄️</span>
+            <span class="label">PostgreSQL</span>
+          </div>
+          <div class="skill-chip">
+            <span class="icon">🐳</span>
+            <span class="label">Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       TEASER PROJETS → lien vers projects.html
+  ===================================================== -->
+  <section style="padding:5rem 2rem;text-align:center;position:relative;">
+    <div style="max-width:700px;margin:0 auto;">
+      <div class="section-badge" style="justify-content:center;display:inline-flex;margin-bottom:1.5rem;">
+        <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        Mes Réalisations
+      </div>
+      <h2 class="section-title">Explorez mon <span class="gradient">Univers </span></h2>
+      <p class="section-desc" style="margin:1rem auto 2.5rem;">
+        8 projets full stack présentés dans une animation orbitale 3D interactive.
+        Chaque projet raconte une histoire d'innovation et d'impact réel.
+      </p>
+      <a href="projects.html" class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem;">
+        <span>🌀 Explorer les projets</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- ====================================================
+       ROADMAP SECTION
+  ===================================================== -->
+  <section id="roadmap" style="padding: 8rem 2rem; position:relative;">
+    <div class="orb" style="width:400px;height:400px;background:#8b5cf6;top:10%;right:-100px;filter:blur(100px);opacity:0.08;position:absolute;"></div>
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Vision 2026
+        </div>
+        <h2 class="section-title">Roadmap <span class="gradient">& Projets Futurs</span></h2>
+        <p class="section-desc">
+          Les prochains défis que je vais relever — en route vers l'innovation continue.
+        </p>
+      </div>
+
+      <div class="roadmap-container">
+        <div class="roadmap-line"></div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:#7C3AED;box-shadow:0 0 15px rgba(124,58,237,0.5)"></div>
+          <div class="roadmap-content">
+            <div class="roadmap-year">Q1 2026</div>
+            <div class="roadmap-title">DevSkill Future v2.0</div>
+            <p class="roadmap-desc">Intégration de l'IA pour des recommandations personnalisées et extension à d'autres pays africains.</p>
+            <div class="roadmap-status status-inprogress">
+              <div class="status-dot"></div>
+              En cours
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:#06B6D4;box-shadow:0 0 15px rgba(6,182,212,0.5)"></div>
+          <div class="roadmap-content">
+            <div class="roadmap-year">Q2 2026</div>
+            <div class="roadmap-title">Application Mobile React Native</div>
+            <p class="roadmap-desc">Première application mobile cross-platform pour la gestion scolaire connectée.</p>
+            <div class="roadmap-status status-planning">
+              <div class="status-dot"></div>
+              Planifié
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:#10B981;box-shadow:0 0 15px rgba(16,185,129,0.5)"></div>
+          <div class="roadmap-content">
+            <div class="roadmap-year">Q3 2026</div>
+            <div class="roadmap-title">Plateforme E-Commerce Africaine</div>
+            <p class="roadmap-desc">Marketplace dédiée aux PME congolaises avec paiement mobile intégré (M-Pesa, Airtel Money).</p>
+            <div class="roadmap-status status-planning">
+              <div class="status-dot"></div>
+              Planifié
+            </div>
+          </div>
+        </div>
+
+        <div class="roadmap-item">
+          <div class="roadmap-dot" style="background:#F97316;box-shadow:0 0 15px rgba(249,115,22,0.5)"></div>
+          <div class="roadmap-content">
+            <div class="roadmap-year">Q4 2026</div>
+            <div class="roadmap-title">SaaS Éducatif — LearnAfrica</div>
+            <p class="roadmap-desc">Plateforme SaaS complète pour digitaliser l'éducation à l'échelle du continent africain.</p>
+            <div class="roadmap-status status-planning">
+              <div class="status-dot"></div>
+              Planifié
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       CONTACT SECTION
+  ===================================================== -->
+  <section id="contact" style="position:relative;overflow:hidden;">
+    <div class="orb" style="width:500px;height:500px;background:#6366f1;bottom:-150px;left:-150px;filter:blur(120px);opacity:0.1;position:absolute;"></div>
+
+    <div style="max-width:900px;margin:0 auto;padding:0 2rem;">
+      <div class="section-header">
+        <div class="section-badge">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Contact
+        </div>
+        <h2 class="section-title">Travaillons <span class="gradient">Ensemble</span></h2>
+        <p class="section-desc">
+          Un projet en tête ? Une idée à concrétiser ? Je suis disponible et prêt à vous accompagner.
+        </p>
+      </div>
+
+      <!-- Contact Cards -->
+      <div class="contact-grid">
+        <a href="mailto:juniorngwej3@gmail.com" class="contact-card" id="contact-email">
+          <div class="contact-icon" style="background:rgba(99,102,241,0.15);">✉️</div>
+          <div class="contact-info">
+            <div class="label">Email professionnel</div>
+            <div class="value">juniorngwej3@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+243852399096" class="contact-card" id="contact-phone">
+          <div class="contact-icon" style="background:rgba(6,182,212,0.15);">📱</div>
+          <div class="contact-info">
+            <div class="label">Téléphone / WhatsApp</div>
+            <div class="value">+243 852 399 096</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Social Buttons -->
+      <div class="social-grid">
+        <a href="https://github.com/" target="_blank" rel="noopener" class="social-btn social-github" id="social-github">
+          <span class="social-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+          </span>
+          <span>GitHub</span>
+        </a>
+        <a href="https://wa.me/243852399096" target="_blank" rel="noopener" class="social-btn social-whatsapp" id="social-whatsapp">
+          <span class="social-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </span>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-btn social-instagram" id="social-instagram">
+          <span class="social-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </span>
+          <span>Instagram</span>
+        </a>
+        <a href="https://x.com/" target="_blank" rel="noopener" class="social-btn social-twitter" id="social-twitter">
+          <span class="social-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </span>
+          <span>X (Twitter)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       FOOTER
+  ===================================================== -->
+  <footer>
+    <p>
+      Conçu &amp; développé avec <span>♥</span> par
+      <strong style="color:var(--text-primary)">Junior Ngwej Mulap</strong>
+      — Full Stack Developer © 2026
+    </p>
+    <p style="margin-top:0.4rem;font-size:0.75rem;opacity:0.5;">
+      HTML · Tailwind CSS · GSAP · JavaScript
+    </p>
+  </footer>
+
+  <!-- ====== APP JS ====== -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

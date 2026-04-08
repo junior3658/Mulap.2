@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Laissez un avis sur le portfolio de Junior Ngwej Mulap — Full Stack Developer."/>
+  <title>Avis — Junior Ngwej Mulap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <style>
+    /* ===== AVIS PAGE ===== */
+    .avis-page { min-height: 100vh; padding: 8rem 1.5rem 4rem; }
+    .avis-container { max-width: 900px; margin: 0 auto; }
+
+    /* Form card */
+    .form-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 2.5rem;
+      backdrop-filter: blur(20px);
+      margin-bottom: 3rem;
+    }
+
+    /* Input group */
+    .input-group { margin-bottom: 1.5rem; }
+    .input-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.875rem 1.1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+    }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-select option { background: #0d1117; }
+
+    /* Two columns */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media(max-width:600px){ .form-row { grid-template-columns: 1fr; } }
+
+    /* Star rating */
+    .star-group { display: flex; gap: 0.35rem; flex-direction: row-reverse; justify-content: flex-end; }
+    .star-group input { display: none; }
+    .star-group label {
+      font-size: 2rem;
+      cursor: pointer;
+      color: rgba(255,255,255,0.15);
+      transition: color 0.2s, transform 0.2s;
+    }
+    .star-group label:hover,
+    .star-group label:hover ~ label,
+    .star-group input:checked ~ label {
+      color: #f59e0b;
+    }
+    .star-group label:hover { transform: scale(1.2); }
+
+    /* Submit btn */
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(99,102,241,0.45);
+    }
+
+    /* Success toast */
+    #success-toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(16,185,129,0.15);
+      border: 1px solid rgba(16,185,129,0.4);
+      color: #10b981;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 9999;
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    #success-toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Reviews list */
+    .reviews-header {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: border-color 0.3s;
+    }
+    .review-card:hover { border-color: rgba(99,102,241,0.3); }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .review-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .review-meta .name { font-weight: 700; font-size: 0.95rem; }
+    .review-meta .role {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+    .review-stars { margin-left: auto; color: #f59e0b; font-size: 0.9rem; letter-spacing: 0.1em; }
+    .review-comment { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+    .review-date { font-size: 0.68rem; color: rgba(255,255,255,0.25); margin-top: 0.75rem; }
+
+    .no-reviews {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      border: 1px dashed rgba(255,255,255,0.08);
+      border-radius: 16px;
+    }
+    .no-reviews .icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+
+    /* Orb bg */
+    .avis-orb {
+      position: fixed; border-radius: 50%; filter: blur(100px);
+      opacity: 0.08; pointer-events: none; z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- Decorative orbs -->
+  <div class="avis-orb" style="width:500px;height:500px;background:#6366f1;top:-100px;right:-100px;"></div>
+  <div class="avis-orb" style="width:400px;height:400px;background:#06b6d4;bottom:-100px;left:-100px;opacity:0.06;"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;">JNM<span style="color:var(--cyan)">.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="projects.html">Projets</a></li>
+      <li><a href="index.html#roadmap">Roadmap</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="index.html#contact" class="btn-primary" style="padding:0.55rem 1.25rem;font-size:0.82rem;text-decoration:none;">
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="avis-page">
+    <div class="avis-container">
+
+      <!-- Header -->
+      <div class="section-header">
+        <div class="section-badge" style="display:inline-flex;justify-content:center;">
+          <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+          Votre Opinion
+        </div>
+        <h1 class="section-title">Laissez un <span class="gradient">Avis</span></h1>
+        <p class="section-desc">
+          Votre retour m'aide à m'améliorer. Que vous soyez recruteur, collaborateur ou visiteur — partagez votre expérience !
+        </p>
+      </div>
+
+      <!-- ===== FORM ===== -->
+      <div class="form-card">
+        <form id="avis-form" novalidate>
+
+          <!-- Identité -->
+          <div class="form-row">
+            <div class="input-group">
+              <label class="input-label" for="avis-name">Nom complet *</label>
+              <input type="text" id="avis-name" class="form-input" placeholder="Ex : Marie Dupont" required maxlength="60"/>
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="avis-email">Email</label>
+              <input type="email" id="avis-email" class="form-input" placeholder="email@exemple.com" maxlength="80"/>
+            </div>
+          </div>
+
+          <!-- Rôle & Projet -->
+          <div class="form-row">
+            <div class="input-group">
+              <label class="input-label" for="avis-role">Votre rôle</label>
+              <select id="avis-role" class="form-select">
+                <option value="">— Sélectionner —</option>
+                <option>Recruteur</option>
+                <option>Développeur</option>
+                <option>Étudiant</option>
+                <option>Enseignant</option>
+                <option>Client / Partenaire</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label class="input-label" for="avis-project">Projet concerné</label>
+              <select id="avis-project" class="form-select">
+                <option value="">— Tous les projets —</option>
+                <option>DevSkill Future</option>
+                <option>MoneBank</option>
+                <option>UniVote</option>
+                <option>Gestion de Stock</option>
+                <option>Gestion des Cours</option>
+                <option>Projet Arduino</option>
+                <option>Détection Fraude</option>
+                <option>Plateforme Ribambelle</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Note étoiles -->
+          <div class="input-group">
+            <label class="input-label">Note globale *</label>
+            <div class="star-group" id="star-group">
+              <input type="radio" name="rating" id="s5" value="5"/><label for="s5" title="Excellent">★</label>
+              <input type="radio" name="rating" id="s4" value="4"/><label for="s4" title="Très bien">★</label>
+              <input type="radio" name="rating" id="s3" value="3"/><label for="s3" title="Bien">★</label>
+              <input type="radio" name="rating" id="s2" value="2"/><label for="s2" title="Passable">★</label>
+              <input type="radio" name="rating" id="s1" value="1"/><label for="s1" title="Médiocre">★</label>
+            </div>
+            <small id="star-error" style="color:#ef4444;font-size:0.72rem;margin-top:0.35rem;display:none;">Veuillez choisir une note.</small>
+          </div>
+
+          <!-- Commentaire -->
+          <div class="input-group">
+            <label class="input-label" for="avis-comment">Votre avis *</label>
+            <textarea id="avis-comment" class="form-textarea" placeholder="Partagez votre expérience, vos impressions sur le travail de Junior..." required maxlength="800"></textarea>
+            <small style="color:var(--text-secondary);font-size:0.7rem;float:right;margin-top:0.25rem;">
+              <span id="char-count">0</span>/800 caractères
+            </small>
+          </div>
+
+          <!-- Recommander ? -->
+          <div class="input-group" style="display:flex;align-items:center;gap:0.75rem;">
+            <input type="checkbox" id="avis-recommend" style="width:18px;height:18px;accent-color:var(--primary);cursor:pointer;"/>
+            <label for="avis-recommend" style="cursor:pointer;font-size:0.88rem;color:var(--text-secondary);">
+              Je recommande Junior Ngwej Mulap pour des collaborations professionnelles
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submit-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Publier mon avis
+          </button>
+        </form>
+      </div>
+
+      <!-- ===== AVIS PUBLICS ===== -->
+      <div id="reviews-section">
+        <div class="reviews-header">
+          💬 Avis publiés <span id="reviews-count" style="font-size:1rem;font-weight:500;color:var(--text-secondary);"></span>
+        </div>
+        <div id="reviews-list"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Success toast -->
+  <div id="success-toast">
+    <span>✅</span> Votre avis a été publié — Merci !
+  </div>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:1.5rem;border-top:1px solid rgba(255,255,255,0.05);color:var(--text-secondary);font-size:0.8rem;">
+    <strong style="color:var(--text-primary)">Junior Ngwej Mulap</strong>
+    <span style="color:var(--primary)"> · </span> Full Stack Developer © 2026
+  </footer>
+
+  <script>
+    /* ============================================================
+       AVIS.JS — Formulaire d'avis avec localStorage
+    ============================================================ */
+
+    const AVATAR_COLORS = [
+      'rgba(99,102,241,0.25)', 'rgba(6,182,212,0.25)', 'rgba(139,92,246,0.25)',
+      'rgba(249,115,22,0.25)', 'rgba(16,185,129,0.25)', 'rgba(236,72,153,0.25)'
+    ];
+
+    // Char counter
+    const textarea = document.getElementById('avis-comment');
+    const charCount = document.getElementById('char-count');
+    textarea.addEventListener('input', () => {
+      charCount.textContent = textarea.value.length;
+    });
+
+    // Load & display reviews
+    function getReviews() {
+      try { return JSON.parse(localStorage.getItem('jnm_avis') || '[]'); }
+      catch(e) { return []; }
+    }
+
+    function saveReview(review) {
+      const reviews = getReviews();
+      reviews.unshift(review);
+      localStorage.setItem('jnm_avis', JSON.stringify(reviews));
+    }
+
+    function starString(n) {
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+
+    function timeAgo(ts) {
+      const diff = Date.now() - ts;
+      const min = Math.floor(diff / 60000);
+      if (min < 1) return "À l'instant";
+      if (min < 60) return `Il y a ${min} min`;
+      const h = Math.floor(min / 60);
+      if (h < 24) return `Il y a ${h}h`;
+      const d = Math.floor(h / 24);
+      return `Il y a ${d} jour${d > 1 ? 's' : ''}`;
+    }
+
+    function renderReviews() {
+      const reviews = getReviews();
+      const list = document.getElementById('reviews-list');
+      const countEl = document.getElementById('reviews-count');
+      countEl.textContent = `(${reviews.length})`;
+
+      if (reviews.length === 0) {
+        list.innerHTML = `
+          <div class="no-reviews">
+            <span class="icon">💬</span>
+            Aucun avis pour l'instant. Soyez le premier à partager votre expérience !
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = reviews.map((r, idx) => {
+        const initials = r.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+        const color = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+        const recommend = r.recommend ? '👍 Recommande' : '';
+        const project = r.project ? `<span style="font-size:0.68rem;color:var(--cyan);margin-left:0.5rem;">· ${r.project}</span>` : '';
+        return `
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-avatar" style="background:${color};color:var(--text-primary);">${initials}</div>
+              <div class="review-meta">
+                <div class="name">${r.name} ${project}</div>
+                <div class="role">${r.role || 'Visiteur'}${r.recommend ? ' · <span style="color:#10b981">👍 Recommande</span>' : ''}</div>
+              </div>
+              <div class="review-stars">${starString(r.rating)}</div>
+            </div>
+            <div class="review-comment">"${r.comment}"</div>
+            <div class="review-date">${timeAgo(r.timestamp)}</div>
+          </div>`;
+      }).join('');
+    }
+
+    // Submit
+    document.getElementById('avis-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name    = document.getElementById('avis-name').value.trim();
+      const comment = document.getElementById('avis-comment').value.trim();
+      const rating  = parseInt(document.querySelector('input[name="rating"]:checked')?.value || 0);
+      const starErr = document.getElementById('star-error');
+
+      if (!name) { document.getElementById('avis-name').focus(); return; }
+      if (!rating) { starErr.style.display = 'block'; return; }
+      else starErr.style.display = 'none';
+      if (!comment) { textarea.focus(); return; }
+
+      const review = {
+        name,
+        email:     document.getElementById('avis-email').value.trim(),
+        role:      document.getElementById('avis-role').value,
+        project:   document.getElementById('avis-project').value,
+        rating,
+        comment,
+        recommend: document.getElementById('avis-recommend').checked,
+        timestamp: Date.now()
+      };
+
+      saveReview(review);
+
+      // Reset form
+      e.target.reset();
+      charCount.textContent = '0';
+
+      // Show toast
+      const toast = document.getElementById('success-toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+
+      renderReviews();
+    });
+
+    renderReviews();
+
+    // Cursor
+    (function() {
+      const cur = document.getElementById('cursor');
+      const fol = document.getElementById('cursor-follower');
+      if (!cur || !fol) return;
+      let mx=0, my=0, fx=0, fy=0;
+      document.addEventListener('mousemove', e => {
+        mx=e.clientX; my=e.clientY;
+        cur.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;
+      });
+      (function loop(){ fx+=(mx-fx)*.12; fy+=(my-fy)*.12;
+        fol.style.transform=`translate(${fx}px,${fy}px) translate(-50%,-50%)`;
+        requestAnimationFrame(loop); })();
+    })();
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar')?.classList.toggle('scrolled', window.scrollY > 30);
+    });
+  </script>
+</body>
+</html>
